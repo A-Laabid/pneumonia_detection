@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Pneumonia Detection | Dual Model</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="container">
+    <h1>🫁 Pneumonia Detection</h1>
+    <p class="subtitle">
+        Compare predictions from a Classical SVM model and a Deep Learning CNN model
+    </p>
+
+    <!-- Upload Section -->
+    <div class="upload-box">
+        <input type="file" id="imageInput" accept="image/*" />
+        <label for="imageInput" id="uploadLabel">
+            <span id="uploadText">📤 Click or Drag & Drop Chest X-ray</span>
+            <small>JPG, PNG</small>
+        </label>
+    </div>
+
+    <!-- Image Preview -->
+    <div class="preview hidden" id="previewContainer">
+        <h4>Uploaded Image</h4>
+        <img id="imagePreview" />
+    </div>
+
+    <!-- Predict Button -->
+    <button id="predictBtn" disabled>Predict</button>
+
+    <!-- Loading Indicator -->
+    <div id="loading" class="hidden">⏳ Running inference...</div>
+
+    <!-- Results Section -->
+    <div id="results" class="hidden">
+        <h2>Results</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>SVM (Classical ML)</h3>
+                <p id="svmClass">—</p>
+                <span id="svmConf">—</span><br>
+                <small id="svmTime">—</small>
+            </div>
+
+            <div class="card">
+                <h3>CNN (DenseNet121)</h3>
+                <p id="cnnClass">—</p>
+                <span id="cnnConf">—</span><br>
+                <small id="cnnTime">—</small>
+            </div>
+        </div>
+
+        <div id="consensus" class="consensus"></div>
+        <!-- <div id="totalTime" class="total-time"></div> -->
+    </div>
+
+    <footer>
+        <p>⚠️ Educational use only — not a medical diagnosis.</p>
+    </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
